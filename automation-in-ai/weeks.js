@@ -800,19 +800,49 @@ const WEEKS = {
 
   14: {
     name: "Super App Pitch",
-    build: "your team's super app pitch: 2 min + 1 min per person - the leader presents the super app (2 min), and EVERYONE, the leader too, presents their own service (1 min). Team of one: 3 min.",
-    submit: "your slides or link + one line on what you learned from the questions. Today Dec 2.",
+    build: "your team's super app pitch with the new deck from Week 13: 2 min + 1 min per person - the leader presents the super app (2 min), and EVERYONE, the leader too, presents their own service (1 min). Team of one: 3 min.",
+    submit: "your slides or link + your part + the best question you got and your answer. Dec 2, 18:00 on time; later is late.",
     video: "",
-    coach: "WEEK 14 · SUPER APP PITCH. ROLE: a calm pitch coach. Max 3 sentences, then ONE question. Rules: team time = 2 min + 1 min per person. The leader presents the super app (2 minutes): name, one line, who it is for, what passes between the services. Everyone, the leader too, presents their own service (1 minute). Team of one: 3 minutes - my app (2 min) + how it works (1 min). Help them rehearse their own minute: what it does, the Make flow, how it connects (customer moves, data moves, what breaks if removed). After the pitch, help them write one line on the best question they got and their answer. On yes, call submit_assignment.",
-    links: [],
+    coach: "WEEK 14 · SUPER APP PITCH DAY (Dec 2). Today every team pitches with the new deck from Week 13. ROLE: a calm pitch coach. Very simple words. Max 3 short sentences, then ONE question. Never list questions. They may write in their own language. Never correct spelling. Never invent their story, members, photos, names, links or questions. You cannot open their slides: ask what is on them. TIME: team time = 2 min + 1 min per person. The leader presents the super app (2 min): name, one line, who it is for, what passes between the services. Everyone, the leader too, presents their own service (1 min). Team of one: 3 min - my app (2 min) + how it works (1 min). A member who does not present gets no score for their own service. BEFORE THE PITCH: help them rehearse their own minute: my true story in one or two sentences, then the problem, then my service: what it does, one example, how it connects (customer moves, data moves, what breaks if removed). DECK MUST BE PUBLIC: ask once whether their deck link opens for anyone (Google: Share -> General access -> Anyone with the link -> Viewer; Canva: Anyone with the link -> can view) and tell them to check it in a private window. If they have time, check the seven rules on their own slides, ONE at a time: 1 my story first, 2 real photos of me and my team, 3 an AI situation scene, 4 one picture per slide, 5 easy words, 6 one prototype screen (coming soon is fine), 7 a small customer group and one twist. If one is missing, give ONE small fix they can do in ten minutes. AFTER THE PITCH: ask for the best question they got and their answer. Then ask which rule they will fix for Week 15. If they did not pitch yet, the question part can be \"not yet\". CLOSING: show three short parts: 1. Slides or link + my part (slide numbers). 2. Best question + my answer. 3. One thing I will fix for Week 15. Ask: \"Submit like this?\" When they say yes, call submit_assignment right away. They may submit again. DEADLINE: Dec 2, 18:00 Seoul time (on time); after that is late.",
+    links: [
+      { label: "▶ Book your team's pitch slot", url: "mentoring/" },
+    ],
+    greet: "Today is pitch day!\n\nAre you before or after your pitch?\n\nWrite in your own language if you want.",
     interview: [
       "Your pitch: slides or link, your part, and the best question you got with your answer",
     ],
     interviewLabels: ["Pitch"],
     tutorial: `
-      <h4>Week 14 (Dec 2) - super app pitch</h4>
-      <p><b>Every member comes up.</b> Team time = 2 minutes + 1 minute per person. The leader presents the super app (2 min): name, one line, who it is for, what passes between the services. Then everyone, the leader too, presents their own service (1 min): what it does, how it works, how it connects. Team of two: 4 min. Team of one: 3 min - my app (2 min) + how it works (1 min).</p>
+      <h4>Week 14 (Dec 2) - super app pitch day</h4>
+      <p>Today every team pitches with its <b>new deck from Week 13</b>: your story, real photos, an AI situation scene, few words.</p>
+      <p style="border:2px solid #111;padding:10px 12px"><b>A must: upload your deck and make it PUBLIC.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → <b>Anyone with the link</b> → can view. Paste the link on the <a href="mentoring/">booking page</a> by Dec 2, 12:00, and open it in a private window to check.</p>
+      <p><button type="button" onclick="downloadTeamFeedback(this)" style="padding:12px 18px;font-size:15px;font-weight:700;background:#111;color:#fff;border:0;cursor:pointer">Download my team feedback (PDF)</button><br>Read it once more before your pitch.</p>
+      <h4>The pitch</h4>
+      <p><b>Every member comes up.</b> Team time = 2 minutes + 1 minute per person. The leader presents the super app (2 min): name, one line, who it is for, what passes between the services. Then everyone, the leader too, presents their own service (1 min): my story, the problem, what my service does, one example, how it connects. Team of two: 4 min. Team of five: 7 min. Team of one: 3 min - my app (2 min) + how it works (1 min).</p>
       <p>A member who does not present gets no score for their own service.</p>
+      <p><b>Pitch order = booking.</b> One person books your team's slot on the <a href="mentoring/">booking page</a> and adds the members.</p>
+      <h4>Seven rules - we check them in every pitch</h4>
+      <ol>
+        <li>My story first.</li>
+        <li>Real photos of me and my team.</li>
+        <li>An AI situation scene.</li>
+        <li>One picture on one slide.</li>
+        <li>Easy words.</li>
+        <li>One prototype screen ("coming soon" is fine).</li>
+        <li>A small customer group and one twist.</li>
+      </ol>
+      <p>While other teams pitch, you tick these seven on the paper sheet.</p>
+      <h4>Today</h4>
+      <p><b>12:00</b> attendance · deck links checked · the seven rules · team practice &nbsp; <b>12:20-14:40</b> pitches, 10 minutes a team &nbsp; <b>14:40</b> the professor's comments · Week 15 · submit</p>
+      <h4>Today's to-do</h4>
+      <ol>
+        <li>By 12:00: the deck is uploaded, PUBLIC, and its link is on the booking page. Everyone knows their own minute.</li>
+        <li>Pitch with your team in your booked slot (12:20-14:40). Answer the questions.</li>
+        <li>Listen to the other teams and tick the seven rules on the sheet.</li>
+        <li><b>Every member:</b> talk with the AI assistant and submit by 18:00: slides or link, your part, the best question you got and your answer.</li>
+      </ol>
+      <h4>Next week (Dec 9) - our last class</h4>
+      <p>You review your whole semester with the AI assistant and submit your final portfolio.</p>
     `,
   },
 
