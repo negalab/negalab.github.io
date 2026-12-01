@@ -738,8 +738,12 @@
 
     // ── Weekly plan (professor edits this block each week; W1 class day = 2026-09-02) ──
     // WEEKS + WEEK1_DATE live in weeks.js — one entry per week, with the full tutorial HTML.
+    // 2026-12-01 16시 사부님 「14주 전환해라 12시 지나기 전이지만..」 — 날짜로 세면 12-02 0시에 W14 가 되는데, 그 전에 넘긴다.
+    // 주차: 이 시각부터 「이번 주」로 본다(서울). 날짜 셈이 따라오면 저절로 같아진다.
+    const EARLY_WEEK = { 14: "2026-12-01T16:00:00+09:00" };
     function currentWeek() {
-      const diff = Math.floor((Date.now() - WEEK1_DATE.getTime()) / (7 * 24 * 3600 * 1000)) + 1;
+      let diff = Math.floor((Date.now() - WEEK1_DATE.getTime()) / (7 * 24 * 3600 * 1000)) + 1;
+      for (const [w, t] of Object.entries(EARLY_WEEK)) if (Date.now() >= Date.parse(t)) diff = Math.max(diff, Number(w));
       return Math.min(15, Math.max(1, diff));
     }
     // 하루 전날 공개 (작가 2026-09-07). 아직 안 지난 주차는 열리지 않는다.
