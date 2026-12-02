@@ -67,14 +67,14 @@ th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
 </div>
 
 <div class="rules noprint hide" id="rulesPitch">
-<p style="margin:0 0 8px;font-weight:800">Dec 2 is pitch day. Book your team's pitch slot — the slot you book is your pitch order.</p>
+<p style="margin:0 0 8px;font-weight:800" id="pitchLead">Dec 2 is pitch day. Book your team's pitch slot — the slot you book is your pitch order.</p>
 <ol>
 <li><b>Every team books one slot.</b> One person books for the whole team and adds the members — then <b>any member</b> can change the time, the members or the deck link. One team, one slot. First come, first served.</li>
 <li>Each slot: <b>10 minutes</b> — your pitch, then questions. Team time = 2 min + 1 min per person: the leader 2 min on the super app, everyone, the leader too, 1 min on their own service. A team of one: 3 min.</li>
 <li><b>Every member comes up.</b> A member who does not present gets no score for their own service.</li>
 <li>Pitch with your <b>new deck from Week 13</b>. <b style="color:var(--red)">Upload your deck and make it PUBLIC — this is a must.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → <b>Anyone with the link</b> → can view. Paste the link here (you can still add it after your pitch time), then open it in a private window to check it opens without signing in.</li>
 <li>While other teams pitch, tick the seven rules on the paper sheet.</li>
-<li>After your pitch: talk with the AI assistant on the class site (Week 14) and submit by 18:00.</li>
+<li id="pitchAfter">After your pitch: talk with the AI assistant on the class site (Week 14) and submit by 18:00.</li>
 </ol>
 </div>
 
@@ -168,6 +168,10 @@ function render() {
   $("tagName").textContent = isPitch ? "Pitch Order" : "Pitch Mentoring";
   $("deckLabel").textContent = isPitch ? "Deck link (or team folder)" : "Team Drive folder link";
   $("rulesMentor").classList.toggle("hide", isPitch); $("rulesPitch").classList.toggle("hide", !isPitch);
+  if (isPitch && S.week !== 14) { // 12-09 — 12-02 에 못 한 팀
+    $("pitchLead").textContent = `${fmtDay(S.day)}: pitches for the teams that did not pitch on Dec 2. Book your team's slot — the slot you book is your pitch order.`;
+    $("pitchAfter").textContent = "After your pitch: submit your Week 14 work with the AI assistant on the class site.";
+  }
   document.querySelector("h1").innerHTML = isPitch ? "Pitch<br>Order" : "Pitch<br>Mentoring";
   document.title = (isPitch ? "Pitch Order" : "Pitch Mentoring") + " · Automation in AI";
   $("when").textContent = `Week ${S.week} · ${fmtDay(S.day)} · ${S.first || "12:00"}–${S.last_end || "15:00"}`;
