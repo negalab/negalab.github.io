@@ -168,12 +168,15 @@ function render() {
   $("tagName").textContent = isPitch ? "Pitch Order" : "Pitch Mentoring";
   $("deckLabel").textContent = isPitch ? "Deck link (or team folder)" : "Team Drive folder link";
   $("rulesMentor").classList.toggle("hide", isPitch); $("rulesPitch").classList.toggle("hide", !isPitch);
-  if (isPitch && S.week !== 14) { // 12-09 — 12-02 에 못 한 팀
-    $("pitchLead").textContent = `${fmtDay(S.day)}: pitches for the teams that did not pitch on Dec 2. Book your team's slot — the slot you book is your pitch order.`;
-    $("pitchAfter").textContent = "After your pitch: submit your Week 14 work with the AI assistant on the class site.";
+  if (isPitch && S.week !== 14) { // 12-09 — 12-02 에 못 한 팀 피치 + 원하는 팀 멘토링
+    $("pitchLead").textContent = `${fmtDay(S.day)}: Pitch session (12:30–13:30) for the teams and individuals who did not pitch on Dec 2. Mentoring (from 13:30) for anyone who needs it. Book one slot.`;
+    $("pitchAfter").textContent = "After your pitch: submit your Week 14 work with the AI assistant on the class site. Mentoring: bring your questions — your deck, your project, or a poster for the New Media Party (Dec 16).";
   }
-  document.querySelector("h1").innerHTML = isPitch ? "Pitch<br>Order" : "Pitch<br>Mentoring";
-  document.title = (isPitch ? "Pitch Order" : "Pitch Mentoring") + " · Automation in AI";
+  const both = !!S.mixed, title = both ? "Pitch & Mentoring" : isPitch ? "Pitch Order" : "Pitch Mentoring";
+  if (both) $("tagName").textContent = title;
+  document.querySelector("h1").innerHTML = both ? "Pitch &amp;<br>Mentoring" : isPitch ? "Pitch<br>Order" : "Pitch<br>Mentoring";
+  document.title = title + " · Automation in AI";
+  const kindTag = k => k === "mentoring" ? "Mentoring" : "Pitch";
   $("when").textContent = `Week ${S.week} · ${fmtDay(S.day)} · ${S.first || "12:00"}–${S.last_end || "15:00"}`;
   $("room").textContent = S.room;
   $("hello").textContent = `Signed in as ${S.me.name} (${S.me.id})`;
@@ -183,9 +186,9 @@ function render() {
   if (m) {
     const deck = m.deck_url
       ? `<a href="${esc(m.deck_url)}" target="_blank" rel="noopener">Open team folder ↗</a>` + (m.deck_ok === 0 ? `<div class="warn">The professor <b>can't open</b> this link. In Google Drive: Share → <b>Anyone with the link</b> → Viewer. Then save again.</div>` : m.deck_ok === 1 ? ` <span class="good">✓ opens</span>` : "")
-      : (S.kind === "pitch" ? `<div class="warn"><b>No deck link yet — this is a must.</b> Upload your deck, make it public (Anyone with the link → Viewer), tap Edit and paste it — even if your pitch time has passed.</div>` : `<div class="warn">No team folder link yet. Tap Edit and add it — by the day before your slot.</div>`);
+      : (both && m.kind === "mentoring" ? `<div class="hint">Optional: add a link to your deck, project or poster draft — tap Edit.</div>` : S.kind === "pitch" ? `<div class="warn"><b>No deck link yet — this is a must.</b> Upload your deck, make it public (Anyone with the link → Viewer), tap Edit and paste it — even if your pitch time has passed.</div>` : `<div class="warn">No team folder link yet. Tap Edit and add it — by the day before your slot.</div>`);
     $("mine").innerHTML = `<div class="card"><h2>${esc(m.team_name)}</h2>
-      <div class="big">${esc(m.start)}</div>
+      <div class="big">${esc(m.start)}${both ? ` <small style="font-size:16px">${kindTag(m.kind)}</small>` : ""}</div>
       <div>${esc(fmtDay(S.day))} · ${esc(S.room)} · ${S.len_min} min</div>
       <p style="margin:10px 0 4px"><b>Booked by:</b> ${esc(m.leader.name)}${m.members.length ? ` · <b>Members:</b> ${m.members.map(x => esc(x.name)).join(", ")}` : " · team of one"}</p>
       ${deck}
@@ -198,11 +201,13 @@ function render() {
   const canPick = !m || lead;
   const late = S.kind === "pitch"; // 피치 날은 지난 칸도 고를 수 있다(늦은 예약 · 덱 제출)
   $("gridTitle").textContent = m ? "Move to another time" : "Pick a free time";
-  $("grid").innerHTML = S.slots.map(s => {
+  $("grid").innerHTML = S.slots.map((s, i) => {
+    const head = both && (i === 0 || S.slots[i - 1].kind !== s.kind)
+      ? `<div style="grid-column:1/-1;font-weight:800;margin-top:${i ? 10 : 0}px">${s.kind === "mentoring" ? "Mentoring — anyone who needs it" : "Pitch — teams and individuals who did not pitch on Dec 2"}</div>` : "";
     const past = s.past && !late;
     const cls = s.mine ? "mine" : past ? "past" : s.taken ? "taken" : "";
     const sub = s.mine ? "yours" : past ? "passed" : s.taken ? "taken" : s.past ? "free · late" : "free";
-    return `<button class="slot ${cls} ${pick === s.no ? "pick" : ""}" data-n="${s.no}" ${(!canPick || s.taken || past) && !s.mine ? "disabled" : ""}>${s.start}<small>${sub}</small></button>`;
+    return head + `<button class="slot ${cls} ${pick === s.no ? "pick" : ""}" data-n="${s.no}" ${(!canPick || s.taken || past) && !s.mine ? "disabled" : ""}>${s.start}<small>${sub}</small></button>`;
   }).join("");
   $("grid").querySelectorAll("button:not([disabled])").forEach(b => b.onclick = () => openForm(Number(b.dataset.n)));
 
@@ -216,9 +221,10 @@ function render() {
     const byNo = Object.fromEntries(all.map(r => [r.slot_no, r]));
     $("atab").innerHTML = S.slots.map(s => {
       const r = byNo[s.no];
-      if (!r) return `<tr><td>${s.start}</td><td colspan="5" class="hint">—</td></tr>`;
+      const st = both ? `${s.start} <span class="hint" style="margin:0">${kindTag(s.kind)}</span>` : s.start;
+      if (!r) return `<tr><td>${st}</td><td colspan="5" class="hint">—</td></tr>`;
       const deck = r.deck_url ? `<a href="${esc(r.deck_url)}" target="_blank" rel="noopener">open</a>${r.deck_ok === 0 ? " ⚠ private" : r.deck_ok === 1 ? " ✓" : ""}` : "<span class='hint'>none</span>";
-      return `<tr><td><b>${s.start}</b></td><td>${esc(r.team_name)}</td><td><b>${esc(r.leader.name)}</b> ${esc(r.leader.id)}${r.members.map(x => `<br>${esc(x.name)} ${esc(x.id)}`).join("")}</td><td>${deck}</td>
+      return `<tr><td><b>${st}</b></td><td>${esc(r.team_name)}</td><td><b>${esc(r.leader.name)}</b> ${esc(r.leader.id)}${r.members.map(x => `<br>${esc(x.name)} ${esc(x.id)}`).join("")}</td><td>${deck}</td>
         <td class="noprint"><input type="checkbox" data-met="${s.no}" ${r.met ? "checked" : ""}></td><td class="noprint"><button class="btn2" data-del="${s.no}">✕</button></td></tr>`;
     }).join("");
     $("atab").querySelectorAll("[data-met]").forEach(c => c.onchange = async () => { const { d } = await call("/mentor/met", { slot: Number(c.dataset.met), met: c.checked, week: S.week }); if (d.ok) { S = d; render(); } });
