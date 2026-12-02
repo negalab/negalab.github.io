@@ -72,7 +72,7 @@ th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
 <li><b>Every team books one slot.</b> One person books for the whole team and adds the members — then <b>any member</b> can change the time, the members or the deck link. One team, one slot. First come, first served.</li>
 <li>Each slot: <b>10 minutes</b> — your pitch, then questions. Team time = 2 min + 1 min per person: the leader 2 min on the super app, everyone, the leader too, 1 min on their own service. A team of one: 3 min.</li>
 <li><b>Every member comes up.</b> A member who does not present gets no score for their own service.</li>
-<li>Pitch with your <b>new deck from Week 13</b>. <b style="color:var(--red)">Upload your deck and make it PUBLIC — this is a must.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → <b>Anyone with the link</b> → can view. Paste the link here by Dec 2, 12:00, then open it in a private window to check it opens without signing in.</li>
+<li>Pitch with your <b>new deck from Week 13</b>. <b style="color:var(--red)">Upload your deck and make it PUBLIC — this is a must.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → <b>Anyone with the link</b> → can view. Paste the link here (you can still add it after your pitch time), then open it in a private window to check it opens without signing in.</li>
 <li>While other teams pitch, tick the seven rules on the paper sheet.</li>
 <li>After your pitch: talk with the AI assistant on the class site (Week 14) and submit by 18:00.</li>
 </ol>
@@ -164,7 +164,7 @@ function fmtDay(day) {
 function render() {
   if (S.closed) { $("when").textContent = "No mentoring day is open right now."; $("pickWrap").classList.add("hide"); return; }
   const isPitch = S.kind === "pitch";
-  if (isPitch) $("deckHint").innerHTML = "<b>A must: the deck is PUBLIC.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → Anyone with the link → can view. Check it in a private window. By Dec 2, 12:00.";
+  if (isPitch) $("deckHint").innerHTML = "<b>A must: the deck is PUBLIC.</b> Google Slides / Drive: Share → General access → <b>Anyone with the link</b> → Viewer. Canva: Share → Anyone with the link → can view. Check it in a private window. Already pitched or missed your slot? You can still book a passed slot and add your deck link.";
   $("tagName").textContent = isPitch ? "Pitch Order" : "Pitch Mentoring";
   $("deckLabel").textContent = isPitch ? "Deck link (or team folder)" : "Team Drive folder link";
   $("rulesMentor").classList.toggle("hide", isPitch); $("rulesPitch").classList.toggle("hide", !isPitch);
@@ -179,7 +179,7 @@ function render() {
   if (m) {
     const deck = m.deck_url
       ? `<a href="${esc(m.deck_url)}" target="_blank" rel="noopener">Open team folder ↗</a>` + (m.deck_ok === 0 ? `<div class="warn">The professor <b>can't open</b> this link. In Google Drive: Share → <b>Anyone with the link</b> → Viewer. Then save again.</div>` : m.deck_ok === 1 ? ` <span class="good">✓ opens</span>` : "")
-      : (S.kind === "pitch" ? `<div class="warn"><b>No deck link yet — this is a must.</b> Upload your deck, make it public (Anyone with the link → Viewer), tap Edit and paste it — by Dec 2, 12:00.</div>` : `<div class="warn">No team folder link yet. Tap Edit and add it — by the day before your slot.</div>`);
+      : (S.kind === "pitch" ? `<div class="warn"><b>No deck link yet — this is a must.</b> Upload your deck, make it public (Anyone with the link → Viewer), tap Edit and paste it — even if your pitch time has passed.</div>` : `<div class="warn">No team folder link yet. Tap Edit and add it — by the day before your slot.</div>`);
     $("mine").innerHTML = `<div class="card"><h2>${esc(m.team_name)}</h2>
       <div class="big">${esc(m.start)}</div>
       <div>${esc(fmtDay(S.day))} · ${esc(S.room)} · ${S.len_min} min</div>
@@ -192,11 +192,13 @@ function render() {
 
   // grid
   const canPick = !m || lead;
+  const late = S.kind === "pitch"; // 피치 날은 지난 칸도 고를 수 있다(늦은 예약 · 덱 제출)
   $("gridTitle").textContent = m ? "Move to another time" : "Pick a free time";
   $("grid").innerHTML = S.slots.map(s => {
-    const cls = s.mine ? "mine" : s.past ? "past" : s.taken ? "taken" : "";
-    const sub = s.mine ? "yours" : s.past ? "passed" : s.taken ? "taken" : "free";
-    return `<button class="slot ${cls} ${pick === s.no ? "pick" : ""}" data-n="${s.no}" ${(!canPick || s.taken || s.past) && !s.mine ? "disabled" : ""}>${s.start}<small>${sub}</small></button>`;
+    const past = s.past && !late;
+    const cls = s.mine ? "mine" : past ? "past" : s.taken ? "taken" : "";
+    const sub = s.mine ? "yours" : past ? "passed" : s.taken ? "taken" : s.past ? "free · late" : "free";
+    return `<button class="slot ${cls} ${pick === s.no ? "pick" : ""}" data-n="${s.no}" ${(!canPick || s.taken || past) && !s.mine ? "disabled" : ""}>${s.start}<small>${sub}</small></button>`;
   }).join("");
   $("grid").querySelectorAll("button:not([disabled])").forEach(b => b.onclick = () => openForm(Number(b.dataset.n)));
 
