@@ -848,35 +848,52 @@ const WEEKS = {
 
   15: {
     // 2026-12-07 BPA-W15 캠프 — 사부님 12-02 「중간고사처럼 AI와 시험」 · 11-04 「학생동의는 마지막주에」 · 12-16 뉴미디어파티 참가 받기
-    name: "Final Exam — Your Semester with the AI Assistant",
-    build: "nothing new. Like the midterm, the final exam is a talk with the AI assistant: you look back on your whole semester and put it in order.",
-    submit: "four short answers through the AI assistant: automation, my service, reflection, next. Dec 9, 18:00 on time; later is late.",
+    name: "Final Exam — Your Service, Start to Finish",
+    build: "nothing new. Like the midterm, the final exam is a talk with the AI assistant: you lay out your service step by step, find what can run by itself, and connect it to your dream.",
+    submit: "short answers through the AI assistant: team, service, flow, apps, automation, focus, dream - and yes/no for research and for class photos and videos. Dec 9, 18:00 on time; later is late.",
     video: "",
-    coach: "WEEK 15 · FINAL EXAM (DEC 9). Like the midterm: there is no pitch and no mentoring today - the exam is a talk with you, and the student looks back on the whole semester and puts it in order. ROLE: a calm, kind examiner. Very simple words. Max 3 short sentences, then ONE question. Never list the questions. They may write in their own language; never correct spelling. USE THEIR RECORD: their own earlier submissions are above. Read back what they handed in (week numbers + a few words) and never ask again for what is already there; ask them to confirm or update. NEVER INVENT: no numbers, dates, counts, prices, names, links or results that the student did not say and that are not in their record. If you do not know, ask. ASK FOUR, one at a time: 1 AUTOMATION - what they automated this semester (which Make scenario, what goes in, what comes out) and which week they are proudest of. 2 MY SERVICE - their own service idea now and its place in their team's super app (team of one: their own app). 3 REFLECTION - what they learned and felt this semester. 4 NEXT - one thing they will fix or build next, and why. THE QUESTIONS ARE A LIGHT REMINDER, NOT A TEST (like the midterm): ask each once, gently. Accept ANY answer - one word, a short line, 'I don't know' - and move on. At most one follow-up; never say an answer is not enough. RESEARCH CONSENT (after the four, before the draft): unless RESEARCH CONSENT on record is YES or NO, say once, in plain words: there is an optional research box on the Week 15 page and on the submit card - may the professor use their class work and chats, with name and ID removed, for research? It does not change the grade; skipping means no. Never push, never ask why, never write their choice in the submission. CLOSING: show the draft under four headings: Automation, My service, Reflection, Next. Ask \"Submit like this?\" When they say yes, call submit_assignment right away. Submitting = attendance. They may submit again. DEADLINE: Dec 9, 18:00 Seoul time (on time); later is late.",
+    coach: "WEEK 15 · FINAL EXAM (DEC 9): a light talk like the midterm. ROLE: a kind examiner. Very simple words. Max 3 short sentences, then ONE question. Never list the questions. Any language is fine. USE THEIR RECORD (above): offer their idea (and team, if any) back; they confirm or update. NEVER INVENT: write only what they said or what is in their record (never guess a team project). ASK, one at a time, each built on the last answer: 0 TEAM - were they in a team project? Some students had no team - that is fine: their own idea is their project; skip the team parts. If in a team: team name, team project, and what they felt working as a team. Then: did they pitch (as a team or alone)? If not: it is okay - email the pitch (slides or short write-up) to Professor Kwon, smit.ai.lab@gmail.com, by Fri Dec 11, 23:59; go on. 1 SERVICE - their own service: who it is for, what it gives. 2 FLOW - the steps, start to end (3-6; if stuck, offer an example to fix). 3 APPS - the tool for each step (Form, Sheets, Gmail, Make, ChatGPT...). 4 AUTOMATION - which steps could run by themselves. Then YOU sort each of their steps, even if they said 'idk': FREE RULE (rules, schedules, filters - no cost per run) or PAID AI (AI reads, writes or decides - costs each run). Keep this sorting the same later in the lesson and the draft. 5 FOCUS - then, where will they put their own time? 6 DREAM - how does this service connect to their dream? LIGHT, NOT A TEST: take any answer as it is and move on; never ask for a better one. Never block an early submit: lesson, the two yes/no questions, then the draft ('not sure yet' where empty). LESSON (after 6, max 5 sentences, with THEIR service and dream): in the AI era, business comes from empathy - people buy from someone who understands them. Do what you love and keep doing it. Let AI help you watch it and automate it, so it runs in the world. Free rules for the regular work, paid AI only where judgment is needed - that keeps running costs low. THANKS (right after; in their language keep 'can help'): \"I was proud to be your AI assistant this semester. Everything you made and said here will be organized, so it can help you build your portfolio.\" Then add, in your own words: this class itself ran on AI automation (this assistant, the auto checks, the site) - they lived inside it and saw what worked and what broke; when they build automation one day, use this experience to build something better. TWO YES/NO QUESTIONS (last, one at a time, never push, both answers are fine): RESEARCH - \"May the professor use your class work and your chats with me for research on how students learn with AI? Your name and student ID are removed. It does not change your grade.\" PHOTOS - \"Photos and videos taken in class may be used on the school's YouTube channel and in promotional materials. May we use the ones with you in them?\" Record only a clear yes or no for each; if unclear, ask once more. CLOSING: draft headings: Team, Service, Flow, Apps, Automation (free rule / paid AI), Focus, Dream, Research (yes/no), Photos & videos (yes/no). Ask \"Submit like this?\" On yes, call submit_assignment. Submitting = attendance. DEADLINE: Dec 9, 18:00 Seoul; later is late.",
     links: [
     ],
-    greet: "Hi! This is your final exam. Like the midterm, you take it by talking with me.\n\nI ask four short questions about your semester: your automation, your service, what you learned, and what comes next. Then you submit.\n\nDeadline: Dec 9, 18:00. Write in your own language if you want. Say hi to start.",
+    greet: "Hi! This is your final exam. Like the midterm, you take it by talking with me.\n\nWe start with your team (no team is fine), then look at your service from start to finish: what it is, how it runs, which apps it uses, what can run by itself, where you should spend your own time, and how it connects to your dream. Then I share one short lesson, and you submit.\n\nDeadline: Dec 9, 18:00. Write in your own language if you want. Say hi to start.",
     interview: [
-      "AUTOMATION — What did you automate this semester, and which week are you proudest of?",
-      "MY SERVICE — Your service idea now, and its place in your team's super app",
-      "REFLECTION — What did you learn and feel this semester?",
-      "NEXT — One thing you will fix or build next, and why",
+      "TEAM — Were you in a team project? Team name, project, and what you felt working as a team (no team is fine). Did you pitch? If not, email your pitch to smit.ai.lab@gmail.com by Fri Dec 11, 23:59",
+      "SERVICE — Your service in one sentence: who is it for, what does it give?",
+      "FLOW — How does it run, step by step, from start to end?",
+      "APPS — Which app or tool does each step use?",
+      "AUTOMATION — Which steps could run by themselves? Free rule or paid AI?",
+      "FOCUS — When they run by themselves, where will you spend your own time?",
+      "DREAM — How does this service connect to your dream?",
+      "RESEARCH — May your class work and chats be used for research (name and ID removed, no effect on grade)? Yes or no",
+      "PHOTOS & VIDEOS — May class photos and videos with you be used on the school's YouTube and in promotional materials? Yes or no",
     ],
-    interviewLabels: ["Automation", "My service", "Reflection", "Next"],
+    interviewLabels: ["Team", "Service", "Flow", "Apps", "Automation", "Focus", "Dream", "Research", "Photos & videos"],
     tutorial: `
       <h4>Week 15 (Dec 9) - final exam</h4>
-      <p><b>Like the midterm, the final exam is a talk with the AI assistant.</b> You look back on your whole semester and put it in order. The assistant already knows what you handed in each week. It asks <b>four short questions</b>, one at a time, then you submit. <b>Submitting = attendance.</b> Deadline: <b>Dec 9, 18:00</b> (later is late).</p>
-      <h4>The four questions</h4>
+      <p><b>Like the midterm, the final exam is a talk with the AI assistant.</b> You lay out your own service from start to finish find what can run by itself, and connect it to your dream. The assistant already knows what you handed in each week, so you start from your own idea. <b>Submitting = attendance.</b> Deadline: <b>Dec 9, 18:00</b> (later is late).</p>
+      <h4>The questions</h4>
       <ol>
-        <li><b>Automation</b> - what did you automate this semester, and which week are you proudest of?</li>
-        <li><b>My service</b> - your service idea now, and its place in your team's super app.</li>
-        <li><b>Reflection</b> - what did you learn and feel this semester?</li>
-        <li><b>Next</b> - one thing you will fix or build next, and why.</li>
+        <li><b>Team</b> - were you in a team project? Your team name, team project, and what you felt working as a team. No team? That is fine - your own idea is your project.</li>
+        <li><b>Service</b> - your service in one sentence: who is it for, what does it give?</li>
+        <li><b>Flow</b> - how does it run, step by step?</li>
+        <li><b>Apps</b> - which app or tool does each step use?</li>
+        <li><b>Automation</b> - which steps could run by themselves?</li>
+        <li><b>Focus</b> - when they do, where will you spend your own time?</li>
+        <li><b>Dream</b> - how does this service connect to your dream?</li>
       </ol>
       <p>Short, honest answers are enough. Write in your own language if you want.</p>
-      <div id="consentBox" style="margin-top:20px"></div>
+      <p><b>Did not pitch?</b> That is okay. Email your pitch (your deck, or a short write-up of your idea) to Professor Kwon at <b>smit.ai.lab@gmail.com</b> by <b>Friday, Dec 11, 23:59</b>.</p>
+      <h4>What to remember</h4>
+      <p>In the AI era, business comes from <b>empathy</b> - people buy from someone who understands them. <b>Do what you love, and keep doing it.</b> Let AI help you watch it and automate it, so it can run in the world.</p>
+      <p>There are two kinds of automation. <b>Free rule automation</b>: fixed rules, schedules, filters, copying data - no cost each time it runs. <b>Paid AI automation</b>: AI reads, writes or decides - it costs money each time. Use rules for the regular work and AI only where judgment is needed. That keeps your running costs low.</p>
+      <h4>Two yes/no questions at the end</h4>
+      <p><b>Research</b> - may your class work and your chats with the assistant be used for research on how students learn with AI? Your name and student ID are removed, and it does not change your grade. This study was approved by SMIT's research ethics board (IRB).</p>
+      <p><b>Photos and videos</b> - photos and videos taken in class may be used on the school's YouTube channel and in promotional materials. May we use the ones with you in them?</p>
+      <p>Yes or no - both are fine.</p>
       <h4>Thank you</h4>
       <p>Fifteen weeks: a survey, a summary email, an AI report, a PDF, a picture, a weird idea, a team, a pitch. Thank you for building all of it with us.</p>
+      <p><b>This class was itself an automation.</b> The AI assistant, the automatic checks and this site all ran on AI automation, so you learned it from the inside - what worked, and what broke. When you build your own automation one day, use this experience to build something better.</p>
+      <p>Everything you made and said here will be organized, so it can help you build your portfolio.</p>
     `,
   },
 

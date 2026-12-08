@@ -873,7 +873,6 @@
         `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("");
       wl.style.display = (info.links && info.links.length) ? "flex" : "none";
       document.getElementById("wmTutorial").innerHTML = info.tutorial || "";
-      if (Number(w) === 15) renderConsent(document.getElementById("consentBox"), "site");
       document.getElementById("weekModal").style.display = "flex";
       history.replaceState(null, "", "#week-" + w);
     }
@@ -933,44 +932,6 @@
       }
     }
     function signOut() { localStorage.removeItem("dtw_me"); location.reload(); }
-    // ── W15 research consent (2026-12-07 BPA-W15) — optional · separate from grades · saved on click ──
-    const IRB_NO = "";
-    function consentHtml(cur) {
-      const said = cur === "yes" ? "Your answer: <b>Yes</b> ✓ — thank you." : cur === "no" ? "Your answer: <b>No</b> ✓ — your work is not used." : "No answer yet — that counts as no.";
-      return `<div class="consent" style="border:2px solid #111;padding:12px 14px;margin:8px 0;background:#fff;color:#222;font-size:14px;line-height:1.6">
-        <b>Research consent — optional</b><br>
-        The professor is studying how students learn with AI in this class. May your class work and your chats with the AI assistant be used for this research, <b>with your name and student ID removed</b>?
-        <ul style="margin:6px 0 8px 18px;padding:0">
-          <li>It does <b>not</b> change your grade in any way.</li>
-          <li>You can say no, or skip it. If you skip it, your work is not used.</li>
-          <li>You can change your answer on the Week 15 page any time.</li>
-          <li>This study was approved by SMIT's research ethics board (IRB)${IRB_NO ? " — No. " + IRB_NO : ""}.</li>
-        </ul>
-        <button type="button" class="cs-yes" style="padding:8px 14px;margin:2px 6px 2px 0;border:2px solid #111;background:${cur === "yes" ? "#111" : "#fff"};color:${cur === "yes" ? "#fff" : "#111"};font-weight:700;cursor:pointer">Yes, you may use it</button>
-        <button type="button" class="cs-no" style="padding:8px 14px;margin:2px 0;border:2px solid #111;background:${cur === "no" ? "#111" : "#fff"};color:${cur === "no" ? "#fff" : "#111"};font-weight:700;cursor:pointer">No, please don't</button>
-        <div class="cs-said" style="margin-top:6px;color:#444">${said}</div></div>`;
-    }
-    async function renderConsent(el, source) {
-      if (!el) return;
-      if (!me) { el.innerHTML = consentHtml(null).replace(/<button[\s\S]*<\/button>/, "<i>Sign in to answer.</i>"); return; }
-      const call = async (choice) => {
-        const r = await fetch(`${API}/consent`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentId: me.id, email: me.email, choice: choice || undefined, source }) });
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.message || "failed");
-        return d.consent || null;
-      };
-      const draw = (cur) => {
-        el.innerHTML = consentHtml(cur);
-        el.querySelector(".cs-yes").onclick = () => pick("yes");
-        el.querySelector(".cs-no").onclick = () => pick("no");
-      };
-      const pick = async (c) => {
-        el.querySelector(".cs-said").textContent = "Saving…";
-        try { draw(await call(c)); } catch (e) { el.querySelector(".cs-said").textContent = "Could not save — try again."; }
-      };
-      el.innerHTML = "<span style='color:#999;font-size:12px'>Loading…</span>";
-      try { draw(await call(null)); } catch (e) { draw(null); }
-    }
     async function downloadTeamFeedback(btn) {
       const label = btn.textContent;
       if (!me) { alert("Please sign in first."); return; }
@@ -1325,10 +1286,8 @@
       card.innerHTML = `<div class="apt">Submit — Week ${p.week}</div>
         <div class="apr">${esc(p.review)}</div>` +
         (p.link ? `<div class="apl">${esc(p.link)}</div>` : "") +
-        (Number(p.week) === 15 ? `<div class="ap-consent"></div>` : "") +
         `<div class="apb"><button class="ap-yes">Submit ✓</button><button class="ap-no">Not yet</button></div>`;
       document.getElementById("aiMsgs").appendChild(card);
-      if (Number(p.week) === 15) renderConsent(card.querySelector(".ap-consent"), "assistant");
       card.scrollIntoView({ behavior: "smooth", block: "end" });
       card.querySelector(".ap-yes").onclick = async () => {
         card.querySelector(".apb").innerHTML = "<span style='color:#999;font-size:12px;'>Recording…</span>";
