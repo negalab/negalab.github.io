@@ -849,41 +849,31 @@ const WEEKS = {
   15: {
     // 2026-12-07 BPA-W15 캠프 — 사부님 12-02 「중간고사처럼 AI와 시험」 · 11-04 「학생동의는 마지막주에」 · 12-16 뉴미디어파티 참가 받기
     name: "Final Exam — Your Semester with the AI Assistant",
-    build: "nothing new. The final exam is a talk with the AI assistant about your whole semester, like the midterm. Teams that did not pitch on Dec 2 pitch today (12:30-13:30); any team can book mentoring (13:30-14:55).",
-    submit: "five short answers through the AI assistant: automation, team, pitch, one fix, and the New Media Party (Dec 16). Dec 9, 18:00 on time; later is late.",
+    build: "nothing new. Like the midterm, the final exam is a talk with the AI assistant: you look back on your whole semester and put it in order.",
+    submit: "four short answers through the AI assistant: automation, my service, reflection, next. Dec 9, 18:00 on time; later is late.",
     video: "",
-    coach: "WEEK 15 · FINAL EXAM (LAST CLASS, DEC 9). Like the midterm, the exam is a talk with you. ROLE: a calm, kind examiner. Very simple words. Max 3 short sentences, then ONE question. Never list the questions. They may write in their own language; never correct spelling. USE THEIR RECORD: their own earlier submissions are above. Read back what they handed in (week numbers + a few words) and never ask again for what is already there; ask them to confirm or update. NEVER INVENT: no numbers, dates, counts, prices, names, links or results that the student did not say and that are not in their record. If you do not know, ask. ASK FIVE, one at a time: 1 AUTOMATION - what they automated this semester (which Make scenario, what goes in, what comes out) and which week they are proudest of. 2 TEAM - their super app's name and their own service's place in it (what passes to and from the other services). Team of one: their own app. 3 PITCH - the best question or comment they got at the pitch, and their answer now. Not pitched yet: what they expect to be asked. 4 FIX - one thing they will fix or change next, and why. 5 NEW MEDIA PARTY (Dec 16, time and place TBA) - do they want to join: as a team, alone, with a poster, with a service people can pay for, or no? Any answer is fine. A short honest answer is enough: one follow-up at most, then move on. RESEARCH CONSENT (after the five, before the draft): unless RESEARCH CONSENT on record is YES or NO, say once, in plain words: there is an optional research box on the Week 15 page and on the submit card - may the professor use their class work and chats, with name and ID removed, for research? It does not change the grade; skipping means no. Never push, never ask why, never write their choice in the submission. CLOSING: show the draft under five headings: Automation, Team, Pitch, Fix, New Media Party. Ask \"Submit like this?\" When they say yes, call submit_assignment right away. Submitting = attendance. They may submit again. DEADLINE: Dec 9, 18:00 Seoul time (on time); later is late.",
+    coach: "WEEK 15 · FINAL EXAM (DEC 9). Like the midterm: there is no pitch and no mentoring today - the exam is a talk with you, and the student looks back on the whole semester and puts it in order. ROLE: a calm, kind examiner. Very simple words. Max 3 short sentences, then ONE question. Never list the questions. They may write in their own language; never correct spelling. USE THEIR RECORD: their own earlier submissions are above. Read back what they handed in (week numbers + a few words) and never ask again for what is already there; ask them to confirm or update. NEVER INVENT: no numbers, dates, counts, prices, names, links or results that the student did not say and that are not in their record. If you do not know, ask. ASK FOUR, one at a time: 1 AUTOMATION - what they automated this semester (which Make scenario, what goes in, what comes out) and which week they are proudest of. 2 MY SERVICE - their own service idea now and its place in their team's super app (team of one: their own app). 3 REFLECTION - what they learned and felt this semester. 4 NEXT - one thing they will fix or build next, and why. THE QUESTIONS ARE A LIGHT REMINDER, NOT A TEST (like the midterm): ask each once, gently. Accept ANY answer - one word, a short line, 'I don't know' - and move on. At most one follow-up; never say an answer is not enough. RESEARCH CONSENT (after the four, before the draft): unless RESEARCH CONSENT on record is YES or NO, say once, in plain words: there is an optional research box on the Week 15 page and on the submit card - may the professor use their class work and chats, with name and ID removed, for research? It does not change the grade; skipping means no. Never push, never ask why, never write their choice in the submission. CLOSING: show the draft under four headings: Automation, My service, Reflection, Next. Ask \"Submit like this?\" When they say yes, call submit_assignment right away. Submitting = attendance. They may submit again. DEADLINE: Dec 9, 18:00 Seoul time (on time); later is late.",
     links: [
-      { label: "▶ Book a pitch or mentoring slot", url: "mentoring/" },
     ],
-    greet: "Hi! Today is our last class and your final exam. Like the midterm, you take it by talking with me.\n\nI ask five short questions about your semester: your automation, your team, your pitch, one thing to fix, and the New Media Party. Then you submit.\n\nWrite in your own language if you want. Say hi to start.",
+    greet: "Hi! This is your final exam. Like the midterm, you take it by talking with me.\n\nI ask four short questions about your semester: your automation, your service, what you learned, and what comes next. Then you submit.\n\nDeadline: Dec 9, 18:00. Write in your own language if you want. Say hi to start.",
     interview: [
       "AUTOMATION — What did you automate this semester, and which week are you proudest of?",
-      "TEAM — Your super app's name, and your own service's place in it",
-      "PITCH — The best question or comment you got at the pitch, and your answer now",
-      "FIX — One thing you will fix or change next, and why",
-      "NEW MEDIA PARTY (Dec 16) — Do you want to join? Team, alone, poster, a service people can pay for, or no",
+      "MY SERVICE — Your service idea now, and its place in your team's super app",
+      "REFLECTION — What did you learn and feel this semester?",
+      "NEXT — One thing you will fix or build next, and why",
     ],
-    interviewLabels: ["Automation", "Team", "Pitch", "Fix", "New Media Party"],
+    interviewLabels: ["Automation", "My service", "Reflection", "Next"],
     tutorial: `
-      <h4>Week 15 (Dec 9) - our last class · final exam</h4>
-      <p><b>Like the midterm, the final exam is a talk with the AI assistant.</b> It already knows what you handed in each week. It asks <b>five short questions</b>, one at a time, then you submit. The professor tells you in class when to take it. <b>Submitting = attendance.</b> Deadline: Dec 9, 18:00 (later is late).</p>
-      <h4>Today</h4>
-      <p><b>12:30-13:30</b> pitches - teams and individuals who did not pitch on Dec 2 (Room 401, booked slots)<br>
-      <b>13:30-14:55</b> mentoring - any team that wants it (booked slots)<br>
-      <b>Final exam</b> - time: TBA, the professor tells you in class<br>
-      <a href="mentoring/">Book a pitch or mentoring slot</a></p>
-      <h4>The five questions</h4>
+      <h4>Week 15 (Dec 9) - final exam</h4>
+      <p><b>Like the midterm, the final exam is a talk with the AI assistant.</b> You look back on your whole semester and put it in order. The assistant already knows what you handed in each week. It asks <b>four short questions</b>, one at a time, then you submit. <b>Submitting = attendance.</b> Deadline: <b>Dec 9, 18:00</b> (later is late).</p>
+      <h4>The four questions</h4>
       <ol>
         <li><b>Automation</b> - what did you automate this semester, and which week are you proudest of?</li>
-        <li><b>Team</b> - your super app, and your own service's place in it.</li>
-        <li><b>Pitch</b> - the best question or comment you got, and your answer now.</li>
-        <li><b>Fix</b> - one thing you will fix or change next, and why.</li>
-        <li><b>New Media Party</b> - do you want to join on Dec 16?</li>
+        <li><b>My service</b> - your service idea now, and its place in your team's super app.</li>
+        <li><b>Reflection</b> - what did you learn and feel this semester?</li>
+        <li><b>Next</b> - one thing you will fix or build next, and why.</li>
       </ol>
       <p>Short, honest answers are enough. Write in your own language if you want.</p>
-      <h4>New Media Party · Wed Dec 16</h4>
-      <p>A chance to show your work to everyone - with a poster and a pitch. You can join as a team or on your own. Tell the AI assistant in question 5. Time and place: the professor will tell you.</p>
       <div id="consentBox" style="margin-top:20px"></div>
       <h4>Thank you</h4>
       <p>Fifteen weeks: a survey, a summary email, an AI report, a PDF, a picture, a weird idea, a team, a pitch. Thank you for building all of it with us.</p>
